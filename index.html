@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شجرة متابعين المهندس ادواردو 🎄</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap">
+<style>
+:root{--gold:#ffd75e;--fg:#f4f7ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#1d3a78 0%,#0b1633 55%,#050a1a 100%) fixed;color:var(--fg);font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;text-align:center;overflow-x:hidden}
+.moon{position:fixed;top:18px;left:18px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffef2,#f2e6b5);box-shadow:0 0 30px 8px #fff3b055}
+.st{position:fixed;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+header{position:relative;z-index:2;padding:14px 12px 0}
+h1{font-size:1.8rem;font-weight:800;margin:0;background:linear-gradient(90deg,#ffe9a0,#ffb347,#ff6b81,#ffe9a0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{opacity:.8;margin:2px 0 10px;font-size:.95rem}
+.box{display:flex;align-items:center;gap:8px;max-width:360px;margin:0 auto;padding:3px 16px;border-radius:30px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.box:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px #ffd75e33}
+input{flex:1;min-width:0;border:0;background:transparent;color:var(--fg);font:inherit;font-size:1.05rem;padding:10px 0;outline:none;direction:ltr;text-align:left}
+input::placeholder{color:#fff8}
+#msg{min-height:26px;margin:8px 0 0;font-weight:700;color:var(--gold)}
+#rs{display:none;margin:4px auto 0;padding:5px 16px;border-radius:20px;border:1px solid #fff4;background:#ffffff14;color:var(--fg);font:inherit;font-size:.9rem;cursor:pointer}
+#wrap{position:relative;width:100%;max-width:640px;margin:0 auto;height:min(66vh,640px);min-height:380px}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#tag{position:absolute;transform:translate(-50%,-140%);padding:5px 14px;border-radius:16px;background:#0b1633ee;border:1.5px solid var(--gold);font-weight:700;pointer-events:none;display:none;white-space:nowrap;box-shadow:0 0 18px #ffd75e66;direction:ltr}
+.hint{font-size:.8rem;opacity:.6;margin:0 0 14px}
+</style>
+</head>
+<body>
+<div class="moon"></div>
+<header>
+  <h1>🎄 شجرة متابعين المهندس ادواردو 🎄</h1>
+  <div class="sub">كل متابع زينة معلّقة على الشجرة: نجمة، جرس، قلب، هدية ✨</div>
+  <div class="box"><span>🔍</span><input id="q" placeholder="@username" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <div id="msg"></div>
+  <button id="rs">🔭 شوف الشجرة كاملة</button>
+</header>
+<div id="wrap"><div id="tag"></div></div>
+<p class="hint">اسحب لتدوير الشجرة، واضغط على أي زينة</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// حط يوزرات المتابعين هنا (بدون @). إذا فارغة تظهر أسماء تجريبية.
+const NAMES = ["iitsyouyou", "fanyox", "HighIbo", "Elora10i", "Raymond93Red", "Angel_IQ_", "Omar_Bx", "omheuii", "joseph145119561", "justSoos_", "Marya806m", "F7A7S7M7", "SaFk57", "jamal_Kutbi", "NN__toN", "hxak83", "zaynab_qasim", "onnnxv", "wtfthatisee", "Doodejd", "jhgald", "0ofdec", "kooki_vsnx", "Emmafillado", "Mitoq3", "AloAlo750107", "5xllir", "28urqg", "maryfcb06", "sarwa_abd", "mary_m0u", "j_8m1", "Noooooori26", "r7mbf", "iliiieiliii", "Angelkhjw", "SM1098hd", "ftom23d", "lszs1_", "Abdullahvs2ll", "CoE_aljwharahX", "haider_hameedo", "naksheh_", "2015ksa_", "daliiiiq", "MustafaJuboory", "welcomandgodbye", "LLLjkm", "alo0_9", "nomlk2day", "_8angeil", "A5713496617143", "basrawya9", "hsmby589571", "juyssrt", "rsk__13", "li23mo", "Auth652", "Drtona51", "olive_l2", "Ayderm9Bee", "Karar4c", "M2022_2023", "2ar7g", "MousaHi31219", "1ill_am", "Gucrus2", "zahraa82837421", "Zenal98l", "AbdalmalikAlwa2", "sheknows2008", "ayahadi3fi", "iqeeeeeeee", "AndKkq", "1___31", "MMarvekt_MD12", "itsmee7x", "qimoll77", "mltruixc", "si0zv", "ti_ti57", "munaaElshahat", "Bansh0_0", "noor9jnve", "BlueSky451250", "cwyfh7", "ellanirvanaval", "Nol63l", "dYa3a2", "_9samar9", "yasf27", "_alialdur", "Vanosslvs2", "mo_s5i", "wuzjx", "wuzrsa9", "stopsleepingpls", "kiwigirls__", "lqg8s", "Gisellevlzh", "l96ln", "onlyfdw7da", "archshiny", "leave_meeeee99", "al12395695", "t___q4r", "pristinee9", "Ayan08108815381", "pilogesasonhux", "smr_iq", "Memeggvss", "thecoo1danny", "nonofyourbus44", "gafarsalah2", "i6peq", "dumbluuue", "3dv_rz", "Apr4il_", "t7_eba", "ol1yyy", "GardinaMahmoud", "Z__20006", "loe_87", "b8ua2", "88sa_l", "Ayot1a", "wee7me", "LAMARp8to", "tr1ef", "YahyaHussa12768", "z12a7_", "aite4u", "sarvinaadely", "1_lls8", "_pi73", "hosen24104605", "kirito208537259", "DECO08494661", "lovely2mary_", "alameer964", "y_rijabo", "Sodn__", "mimimchanel", "pooaaas", "mbamahmoud14", "ccoco831", "doveinlune", "ashor1i", "_losttgiirll", "iahmedshad", "theshadood", "CFC_Ali_1905", "anm2mh", "NBxhg73996", "Alasi59", "ca4a008", "alig_gh", "lryul1", "70oc_", "heejake05", "aevii_8", "seunghanscat", "His1woman1", "ali7usien", "nowwhatgoingon", "dxud91", "mwqt_hsab68575", "Dr_idk7", "hcq8rz", "Sterlingponvj6", "DeathontheNileb", "za_har67", "salar0l", "9zr7im", "vlindier", "DinAhottiy", "osers0", "w0r7di", "4mood10", "SU0a4", "7kn_3m", "ul_iu1", "Malaki809l", "Alil8vn4i", "Alig541", "KRid34995", "just1il", "ITs_me_IQ", "r01xv", "Sos25M", "Alhusse56575755", "gneouw8", "Farawayv", "asooll_7", "roesrte", "ali77ll", "oliv__202", "isl3ith", "qlmaop", "Ttttga2", "aya_hussein19", "mloke7_7", "2v1wo", "marylunecx", "you__00h", "4z_of1", "gi_1rl", "R93sl", "za22290", "l0l0secret", "i0xqa", "sosagim20", "xcllji", "Yyyyyyhjjkll", "iv0xl1", "963__me", "Romeo0l", "mina5_4", "mrwndnn7", "z6ulyp", "likoxc", "zdfha09", "rb7785457378793", "Mmmmmmmmamm_515", "N_xai58", "mdhoti", "tjgerrr", "UP5837637679580", "mnbklll", "txrjcc", "q2cv05", "karar2334", "mjk194", "the3_star", "TamimBarghouti", "6cc2i", "Sinnervx", "vqtjei", "9memosa", "Policeiraqman", "kik_w1", "iiz_po", "ofbv2c", "bn_7t", "Ahmed2ia", "_Mu_stafa_", "zhrfc4w", "farewell0000000", "pc6mf", "Maryam88269", "1ry2j", "th3selverstar", "Olippy8", "heavenlyr0t", "imjustcreepasf", "swwwano", "noiqqr", "JojoKing172018", "i8asm", "jojaali99", "llanagirll", "mnsory98", "pnokb9_", "RNino_2", "nidhall_iq", "AlBaghdadi87037", "Zahraa1287058", "m7jo_x", "ll9illy", "strong0bonnie", "mesi3x", "11111za", "oliv__101", "Nunuub82p", "cii_u18", "SafaRadevwr", "Miss_s97m", "itrvnj", "ultraviclencw0", "Honeybeeieie", "a_tr10", "uumq8", "iiiiiii7h", "azielaji", "lolasgq8", "booweerd", "queenheavenll", "iitsQueen1", "maanadry", "Grumpy_Smurrf", "vinorw", "Me9kko", "rareMaryam", "Ra_i889a", "fc1shahad", "Yoboyibraa", "bnbn1_", "WidaAlBaraih81", "bbhas4", "hanonng", "ZainabWiss4g", "nothing_6h", "Lorlyii", "fadingwordss", "Ptu6f", "lady_niina", "BANEENvh0", "oua_148", "mdd374", "KTUUUUUR", "iknoowtheenddd", "m4nhm1", "Smsmxtcb", "Mu5Hat", "sura5a", "yourniniew", "u88n_u", "Conancegs", "Talakani1994", "ayatalbahili", "dr_noora0003", "Zoyaoscar", "Zulimaaaaa", "Julianxblo", "ONelv1x", "DrFront11", "stcuni", "RoseK2681", "ijmutsdr", "7k5b_", "7k6b_", "Malakbjy", "MSMSdnw", "abdo_hamad3", "eng277h", "y_u_5f", "aeell_11", "mlakk_q", "Mwah011fk", "il1li_", "n45uy", "qk4tr", "ali4sajed", "mustfa211556151", "mer00hhh", "h6da19", "Hesham__Gamal", "Zl8fe", "NFRealmusic", "Foxyykrj", "WalwAsiri1p", "rashidgcloud", "imsooangel3", "moreorca", "justjayfornow", "ma5068621211203", "fawanya_", "cvti19", "0szxtn", "SaraMoh20381913", "reyfgu", "nabaubqj", "Riyam_Awad", "samis9764111174", "moha961747", "g__oe", "QUEENS_III", "Dho00d", "shamsbsg3", "Thepianistiq", "youmamee", "ddddlell", "ismaeil_abbas5", "Shams0ee", "theA_0mar", "3b3m_", "alin_iq", "Eliano_US", "maybe6m", "Astbrq1999", "uxi7u", "2djlbp", "Jem007503", "h_ggg9087", "ll_25F", "sssshammm", "1ncr1", "_n0sfer", "allhate06", "3tk2na", "81lucian", "sl200_l", "naher_5", "Ali9086174263", "meiiy28", "Ftgg995904", "jij_q1", "sylphinette3", "LowBatteryVibez", "1llixlli", "Ban__Risan", "wewvew", "X5591881530436", "lollol801539813", "malocat007", "zman_hasan", "Abdalbari_24", "960kll", "4mq_7", "t3bsan", "IJzfXxFW4zcqoJd", "MrMrAbed110963", "r0k_23", "maybetoday421", "wvgeq", "ig__sfg", "ishtar_na", "mre5m_", "messi4ever_A", "9z3jj", "kfxwp", "Itstum9", "A333crrl", "Youacf", "hsyn_sbah52899", "ibrahim4rc", "ru6id", "Kathysomessy", "someon9no", "sb0aw", "Apple98i", "iq_enzoo", "77holand", "zenoung2008", "Alhilal_FC", "ericgm3", "7imayasa", "di_6b", "iqA9Q", "ck5rni", "Dextersiuu", "salysalona", "xbn9_", "Tool8et", "Ah_ak10", "AbuTalib135", "lennniddrr", "98z_A9", "4hfla", "MU97IQ", "Afrodittcc", "1SWAN12", "thewholeword1", "Narcissistge", "Dimakf", "SHMcrop", "bi24b9", "nosignal1001", "ik64ei", "nrelcs", "flimiq9", "moevsgjennzj", "minenaa94", "h_qais1", "vxomir21", "No_not_me_22", "FaisalAlthany", "us1111f", "narwa653", "thaqafi312", "thaqafi313", "6mokh_", "MHiddenUniverse", "bluethebest10", "gahallamm", "Iytgy", "lulitagirly", "Vybtg5", "scrapiovenus", "TheOnlyOnewa", "ixi6d", "ra2009wa", "sajad2w", "11sui_", "A30748266Ali", "blyavz", "jjnw3475", "theactual3li", "rwnkld891300", "rp_88k", "dprnonlife", "bread28_", "Thegayestbaddie", "mooninadarknigh", "Nanahxnk", "Khalid_alj1", "Zooy3R", "llAS20l", "safa6616", "qrawanr", "f20KZ", "f0yyt", "ihateiraq0", "byalro", "yout3us", "immaryyommaa", "its__sirius", "mrmalazam", "its_thinkonoyp", "vr0vl", "za3558372", "Ady7ls", "622BDGyCdqykv5M", "ly87337", "Iris_sirius08", "reemsi3iuo", "hazoaljanabi", "sivxooo", "Zainab_omarr", "xfnl9", "7czcl", "fof000_7", "ilifj19", "hx2mq", "i2x8e", "jjjonkl", "_ibn_baghdad", "VIv3zd", "7aph77", "laraur03", "ri3m_", "ri7m_", "Stitcch_0", "zeziiq", "Huda80778907", "illkmsstop", "cznlili", "losttll22", "C0737108183593", "rco77922219", "hager_1931", "Bts_zahraa94", "lylm_20", "iR23x", "JM2002817", "saraxemir", "noedeahere", "quenmaryoma", "MAMA1430372", "ieopll", "MohammedB5XW", "EcoxDark21", "YounesJneed", "ultra_7i", "Rick24ll", "miiii17a", "miii17ii", "azza8o", "Someone0703g", "khadij107", "iamyrghaym", "DododoDodo82147", "of_spices49340", "belail02", "an0ii1", "s_dsd7", "Merry7jane", "Ahmed89786200", "aldywanyh21274", "1n9nz", "1m_noth1ng", "twdesl", "8zjafr", "qwd5wer", "j5k6j", "nothia21", "u4epi", "tetorin129", "eixrc", "Mixinxi", "HassanA11325", "miixu7", "Engnoonie", "9iijg", "hasanfahad1989", "noor_ali3084", "bakrraed", "AramAdam29241", "blackpi29821964", "iyazun", "cfcsoa", "ha2001uu", "ali_1997_45", "qor11i", "er_ri0", "alslem1992", "AyamiBeek", "AhmedAl1437858", "velousriva", "i1oux", "MrSehun1", "sasoki34", "H__bsa", "alhwora", "iiiiii69lll", "Athraaa97", "moonmax801", "amm79991", "g9ehc", "lamare03", "Ahmed23282Ahmed", "meevy2k", "osama_7905", "canikissurlips", "m7shukr", "camus_haider", "hussamm1119975", "c_cupe94989", "dihdnejdhd", "vgv_sz", "Mhrazp", "wasahuman_", "axxcvbnmghj", "T1tkSD4XjOEbngA", "bruh11859", "playinforya", "LYdk2r", "Salem2845", "ihateither40528", "sillyasoo", "stysty248780", "saarooqueen", "tybtm333", "m7md_jaffer", "skr_ali15470", "y4mami", "Iraqibotto95614", "plutonc0", "rarrityxo3", "EngAboothar", "dcxoxppdark0", "abdulla97905498", "Cod2O65615", "vampireamna", "IIIII289", "wJgOOPgkg06zwQb", "maryangelbbh", "rawaazeyad", "fancygeg", "mine2528", "sania145957", "mry19669_17", "Yoy91324", "Saraaaaodcsa", "SamanA55925", "ad17555273", "dbnwttwb58602", "J2d3bMayar", "AlRaqy15318", "Alex69iq", "seef1867799", "rbmmd332932", "Husein91h12", "2000HHHm", "Priince_ali1", "SmSm8011", "ARNOLD_6908", "urhope0o", "LyHydr378", "7saraii", "mhmd2284868252", "retiuoei", "s_wdy92634", "mhjb9dy", "hotttvampp", "Nameriqq", "vx_loj9", "landontommy_", "urmrum", "urmuem", "echoesofsomeone", "amert84483", "Albghd33773Ahmd", "M8uixi", "Fatimauii", "M_9_23", "pkaqsj", "eszadb", "8iixiin", "fn66fiso", "nonobetho", "wwy1713141", "g1_asa", "ksp_43", "radnid7", "RomanMille97153", "saralllove19", "lechi11AM", "noor_jk120", "IlilyI0", "9wg_r", "yasaobaid", "woxpxnw", "rtvnva", "aya0li", "zynb489912", "ban26_20", "MRm0269512", "io_3xn", "Abode12aa", "AlqlwbSahr71802", "lolliip00p", "amen7jk", "zhrtalmdayn20", "ETKXpy0U44Yu1Lr", "joesphozy", "MohmmadReda6", "Sajad_Maki", "SophiaRosen8", "afiaaffo", "dhfhggjhggjuf", "hajatthassn", "mewmwm0", "Ali__550_b", "mayy_q21", "purtaqala", "jasmine19928868", "dnee200", "sleepyz0i", "1999_HM9", "bettercallgehx", "sajad__04", "flylllllll0", "mohammed1124457", "cvqrm", "xctiie", "zud07x", "gha1088272", "iamjustsun", "justtalk26", "criusrs", "Itsshadan5", "cvbn_1000", "BANAIN_alfahad", "AlimSattar5432", "WAHEBRD", "lujen11zaid", "saroonaali12", "Fatooshyyy", "bzoooooon", "flflaaaaaaaaaa", "nzqf_", "Gadeer132_", "gadeerali132", "_Onlyje0", "ruha200131", "weitoqp", "Maybesomeoneyk5", "MOHANNAD_Hello", "mj9305", "RsmyAnsta", "tttt60625576", "rkivemyfav", "m3rysam", "0llfn_", "meemahergul", "l02sc", "amyr_ly69497", "anothergirlllrl", "HXR107", "Mariailyy", "ShameJamall", "itsjustastupid", "non765455", "noora_angell", "MmAmeer46549", "ragnerlo", "mwdmwd1240771", "hermes30009", "16AM304", "marchlady90", "ggwe1i", "atoshax", "i3l1v", "m2011iss", "as3dalii", "simrg_135", "ZTimeime", "0neran", "ysr451299036346", "fatii00l", "justhashemm", "10i3c", "xlx38_", "saja__l", "sonofkridi", "Shahad31132796", "ballo_20", "NwrAlrdy3056", "naz849587519", "notagodjstima", "vizwl9", "Reemd5x1", "AH1_2_11", "aseell3648", "FMIMJD", "Altaskal", "1e_lver", "huer_59", "9aibb", "BualiDocto19215", "fahmyhn", "hsah99924224", "ms97155", "bdlrwwfmmd488", "elaloutyou23170", "o_oalm800", "AayyJ151080", "Hasan_Majed98", "onlyabu3srh", "salman90339045", "ggg999431925", "A7MD44479095", "if888i", "MohamedAbotar10", "SS__2006", "HsnLy78760", "byr2025", "Mohamed00818156", "anonymosbn", "abdulrahman7143", "abohussein777", "alwi81058", "ALQOOTAH", "123456789admail", "noah_agnostic", "a60dm", "mahdi48149047", "llllllgg55", "miumiulul", "MslhLy4165", "alabdenz171", "Brownji3an", "shozn_1", "Mohamed31352050", "AliAbbas784954", "Mimi48306412", "GhJj1250281", "AliK2057936", "moghagag", "kind_reem16", "mohannad84saad", "dinaly_al10590", "KhdaydadY", "bwd94494", "FPLMASTERSTV", "Alexkalopsie", "Mohamed82533643", "SsznFAYEnDvzK1X", "aljahawari24", "politicwarrior2", "lymd584189", "belal_1986", "AksAlmwatn", "AAlbtat67584", "I00l0l", "vole80", "skylover76", "sfad14706", "typewriter256", "Hashas731406k2", "UuuFftt44468", "MTween60196", "hooosin360", "ViewerXL", "forqaneva", "v3bdull", "Khalid827316114", "zainakashi234", "worldlearning", "sj1md", "hsan_thabt41767", "fm3066192093379", "Hpxrtreo2", "mlk831840411803", "c__stal", "ly2669880645987", "1_qism79708", "Cystaraizu", "Oudaarch", "m_5xe0", "yl_mds", "amwnh75573", "loverboythar", "Qambodia", "iwishones", "iqtud", "marcoidb", "iai_pu", "blueberrrrey", "FoFosaj_23", "ame21y", "llx30z", "SosoDearsun133", "u_il9_", "i6q2i", "Mustdd1", "callmemyan", "9im0__", "celwand4", "cl16_mina", "HbMghrm28670", "xlvaz7", "wyntw55", "huer_54", "zxxxxzzq", "edivdealed", "A0_5s3", "A0_5s2", "su12xr", "ghanaj99", "CSET7677", "tot456d", "user91sr", "zahor330", "NuhaHameed18847", "hsyn_mhmd22964", "Soo89oo89", "Viuna8", "miidnightsoul", "qfb43", "Slightly___Mad", "meatall12", "nmmmill", "PatriciaFr28521", "wautveroui", "immmmmdu", "petatacrazy", "Q_fromhere", "srozoze8", "1bn0t", "ommmran7", "Air99F", "Iraqidaughter", "1_loly45255", "mq_146", "tamaraDawood19", "lfacz", "ixxrr_9", "Sahd2066", "Murdoch_A12", "wybqy96677", "Daredvilc", "9Jennfer21761", "baqir23_7", "Eudaimoniacyoj", "berrykm10", "Kmbappe", "13mv0", "mfam222", "eivorae0", "nar12x", "Yasminbassam20", "nagham_we", "tui0ii", "Dr_lofe", "1o_ej", "swanza_03", "T_ggii2", "Zaenabeda", "MW20L0", "_poe2", "fghk244586", "MissCandy____", "26791l", "SsMm5454", "jees94m", "lldoo9", "coconutzzn", "idcMatters", "ellxvg", "j77i77k", "operallec", "fti7s", "F_06sh", "A9817568929240", "t_jjo8", "rain4slow", "chungbinis", "na998ia", "vxhat", "jun_jk1", "Zozaya618", "the_shashaa", "SSbystwn", "majalii18", "108l0l", "Gjdv227900Gjdv", "Dema28622120", "o_xo_12", "3ll00yy", "Marylise__", "banaxmed", "zoz05_", "malak_lubani1", "hlooma37", "therora24", "stormSHM7", "jymguts", "susi_33388", "Ra7ma_S", "Gllkllf1", "ax_rs1", "nj_rooot", "dedeksa25", "elijajdk", "ELRespetado0", "cyrusvalorwind", "Mohamad43632893", "mvklr", "HeyMoha9", "Turankareem", "emmksa", "golden1eng", "Vjxs99", "lf9y9", "bdallhmazn9", "Maha_data", "MDAlmatrafi", "10Msultan13", "meriiaam00", "zaai_ii", "66assmee99", "SooomaGamall", "Ameera0_01", "re24eh", "hollyisbleeding", "mundays28", "NoraMasod", "lordofrealm", "Fabby67_", "HIBAxBAHI", "Mriam__Kamal00", "ighost290", "FullaHegazy", "ZZZKO02", "Its_Moha_mmed", "as_17dg", "_ARamh_", "0_666b", "djsjjs9393", "0Qx7r", "zz7df", "n12345678109", "celcexicts", "MUSAli87621", "ahmed_robb", "raggworld", "Dlniast", "loveilgirley", "zhr1569800", "azalidiyn", "RoukayaAbed", "Ameermo96", "_kafw", "Ahmeedllni", "sofia9_24", "ahmed1508988", "zainab20ba", "mnmni61", "Mxil08", "dfb_team", "f_fp55", "Zezo3Batman", "ph_crepe", "immozkh", "kqlgn", "ua7d0", "l0v3reow", "iwzxvr", "1ljlri", "tum_1r", "light_q22", "_rne00m", "ghjhhggj", "keroo_gh5", "RYU1057721", "mimii17ah", "ubaharsadblood", "skyvew26", "HmzhS57236", "walbrkt15043", "lolo06l", "lY3oxRDwKTwKkWW", "f8temath", "Rahma_jamal4", "_eqcq", "xiaogurrl", "ol2f_", "vzret_", "vintagecora", "6ndour", "love5usomuch", "Hanaa420271", "lfatimamajidl", "MrimKarem", "rzqrzq792171", "heknhekn", "nene7p", "llshosh0", "loza_nof", "5kj_1l", "haya03taurus", "Aya21m", "i2fa_18", "Yoorooooo", "1996_ora", "ronakyyyy", "1A9K9B8", "Praagmatic", "jejod_m", "1lt9i", "hanrun09", "xlrein", "loveririx", "fever9006", "NabaaJamal71752", "Fattm9o", "forcabarca_ar", "toqa_abbas", "immmtired", "itzabode", "jkeeeeee4", "Ayaat_Verses", "y_itsmex", "lovestayy143", "heatedrivalry_5", "Mary11278_B", "noor4l", "engshahad79_A", "1bvb0", "sasyvant", "Dll7le", "me1_me7", "3nanoi8", "MohamedAli23579", "tabark_emad", "a10000100000", "505sick", "s8jia", "hudaa42s", "urdreamgirl4e", "lovemeloveyou64", "1nlal", "evuxalak", "Kooldud1994", "abomela1989", "ji7x10", "4ly___8", "NyajNyf26635", "lolsadb", "almtyr98967", "nur2uu", "i0ii__00", "almaestroH", "uwuuwuuwueu", "muntazer_28", "ZahraaAlSaadi17", "itsn0uralhuda", "a18he", "Reme960", "bluethebest20", "5et87", "Inoo_22a", "b47asn", "_lLumn", "nasrrrrr_", "xotatto", "NahjZyd12698", "just_jimino", "thespectras", "Nonawaleed7", "iwoodsfairy", "it_lilangel", "Yur757", "esagila", "am67778921", "LBdalmjyd56151", "1AlhashmyH", "fdjku92", "qwtioa", "SyfWlyd50543", "JaafarMnahi", "hussan56443", "fat96831", "aswdahamzaa", "atoteu", "B_Anthracis238", "iihsastfl", "ZeroIraq5", "yasyn_ahmd93798", "seen277", "lg_ll9", "wivex", "Mohamed217190", "xz___6x", "vortex__23", "FatmhA30991", "RaedAhmed999", "altmymy_7", "jputem", "itsanisssss", "DrAlstar", "sofi3li", "dzasta23", "YAlmaamary", "ban23t", "n1soll", "z4_n2", "sham_ai5", "t3ufv", "uguioojj", "B_a__qir", "idfcppl", "losttll21", "asfarcompany", "k3kap_", "K0m_44", "LIFE248T", "nrnr982", "mo7dcc", "bynerses", "skyyyxxx3", "tvjt_", "DIlIlBI", "hanbin_77", "mhwl343755", "avi_360ry", "baldweirdhead", "v_1_9", "xol__7p", "Mogblush", "miss_aurora001", "i_i23y", "iFCBM10", "u0jagl", "kittin_2", "i6lli9", "ovr_void", "noor_ri24", "anatobase_en", "xoxobabydolli", "susukedh", "green_soul_444", "hsnyn30923188", "user62228", "takamuraa99", "INVEZ_", "3wuhb", "HusseinSuhkurp", "Moe_kh25", "MMajeedX", "slilloiiu", "ScotchInformer", "WuWa_Verse1", "StarRailVerse1", "M0ATH", "LOJASTOREGT", "zainab_al_taee", "ddr655", "iii5iiim", "NourAli40839614", "li1il1", "_loove1_"];
+const names = NAMES.length ? NAMES : Array.from({length:1200},(_,i)=>"follower"+(i+1));
+const N = names.length, wrap = document.getElementById("wrap"), tag = document.getElementById("tag");
+const msg = document.getElementById("msg"), rs = document.getElementById("rs"), q = document.getElementById("q");
+
+// نجوم الخلفية
+for(let i=0;i<60;i++){const s=document.createElement("div");s.className="st";s.style.left=Math.random()*100+"vw";s.style.top=Math.random()*70+"vh";s.style.animationDelay=(-Math.random()*3)+"s";document.body.appendChild(s)}
+
+try{
+const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+wrap.insertBefore(renderer.domElement, tag);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38,1,0.1,100);
+let home = new THREE.Vector3(0,3.7,14), homeLook = new THREE.Vector3(0,3.5,0);
+const tp = home.clone(), tl = homeLook.clone(), look = homeLook.clone();
+camera.position.copy(home);
+function resize(){
+  const w = wrap.clientWidth, h = wrap.clientHeight;
+  renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix();
+  const d = w/h < 0.95 ? 17 : 14.5; home.set(0,3.9,d);
+  if(sel<0) tp.copy(home);
+}
+// أضواء
+scene.add(new THREE.AmbientLight(0x8fa4d8,0.75));
+const sun = new THREE.DirectionalLight(0xffffff,1.1); sun.position.set(4,7,6); scene.add(sun);
+const rim = new THREE.DirectionalLight(0x5b8cff,0.8); rim.position.set(-6,3,-5); scene.add(rim);
+const starLight = new THREE.PointLight(0xffd75e,2.2,12); starLight.position.set(0,7.3,0); scene.add(starLight);
+
+function glowTex(){const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.25,"rgba(255,255,255,.55)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
+const GT = glowTex();
+
+const tree = new THREE.Group(); scene.add(tree);
+const B=[0,1.25,2.4,3.45,4.4], RR=[3.1,2.55,2.0,1.45,.9], H=2.5;
+function rad(y){let m=0;for(let j=0;j<5;j++){const t=(y-B[j])/H;if(t>=0&&t<=1)m=Math.max(m,RR[j]*(1-t))}return m}
+
+// جسم الشجرة (مخروطات متداخلة)
+const prof=[]; for(let y=6.9;y>=0;y-=0.03) prof.push(new THREE.Vector2(rad(y),y)); prof.push(new THREE.Vector2(0,0));
+tree.add(new THREE.Mesh(new THREE.LatheGeometry(prof,56), new THREE.MeshStandardMaterial({color:0x14683f,flatShading:true,roughness:.9,side:THREE.DoubleSide})));
+const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.4,.5,1,16), new THREE.MeshStandardMaterial({color:0x7b4a25,roughness:.9})); trunk.position.y=-.35; tree.add(trunk);
+
+// النجمة
+const sh = new THREE.Shape(); for(let i=0;i<10;i++){const r=i%2?0.2:0.46,a=Math.PI/2+i*Math.PI/5;i?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r)}
+const star = new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.16,bevelEnabled:false}), new THREE.MeshStandardMaterial({color:0xffd75e,emissive:0xffb300,emissiveIntensity:1.4,metalness:.5,roughness:.3}));
+star.geometry.translate(0,0,-.08); star.position.y=7.25; tree.add(star);
+const sg = new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:0xffd75e,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false})); sg.scale.set(3,3,1); sg.position.y=7.25; tree.add(sg);
+
+// حبل الزينة الذهبي
+const gp=[]; for(let i=0;i<=160;i++){const t=i/160,y=.5+t*5.9;gp.push(new THREE.Vector3(Math.cos(t*38)*(rad(y)+.1),y,Math.sin(t*38)*(rad(y)+.1)))}
+tree.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(gp),600,.03,6), new THREE.MeshStandardMaterial({color:0xffd75e,emissive:0xcc9900,emissiveIntensity:.8,metalness:.8,roughness:.3})));
+
+// المتابعين = زينة متنوعة معلّقة
+const cols=[0xff3b3b,0xffd75e,0xf5f5ff,0x4fc3f7,0xff7ac8,0x6ee89a,0xff9f45,0xb28dff].map(c=>new THREE.Color(c));
+function ext(sh,d){const g=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelThickness:.06,bevelSize:.05,bevelSegments:2});g.center();return g}
+function starS(o,i,n){const s=new THREE.Shape();for(let k=0;k<n*2;k++){const r=k%2?i:o,a=Math.PI/2+k*Math.PI/n;k?s.lineTo(Math.cos(a)*r,Math.sin(a)*r):s.moveTo(Math.cos(a)*r,Math.sin(a)*r)}return s}
+const hs=new THREE.Shape();hs.moveTo(0,-.9);hs.bezierCurveTo(-1.3,.1,-.7,1,0,.45);hs.bezierCurveTo(.7,1,1.3,.1,0,-.9);
+const bellG=new THREE.LatheGeometry([[0,1],[.25,.95],[.4,.6],[.55,0],[.8,-.4],[.85,-.55],[0,-.55]].map(a=>new THREE.Vector2(a[0]*.9,a[1]*.9)),16);
+// 0 كرة، 1 نجمة، 2 جرس، 3 هدية، 4 قلب، 5 ماسة
+const geos=[new THREE.SphereGeometry(1,16,12),ext(starS(1,.45,5),.4),bellG,new THREE.BoxGeometry(1.5,1.5,1.5),ext(hs,.5),new THREE.OctahedronGeometry(1).scale(.8,1.25,.8)];
+const SZ=[.085,.14,.1,.075,.1,.1], W=[35,50,62,75,87,100];
+const TYP=[],G=[[],[],[],[],[],[]],IX=[],rot=[],P=[],TH=[],dm=new THREE.Object3D(),cnt=[0,0,0,0,0,0],fill=[0,0,0,0,0,0];
+for(let i=0;i<N;i++){const h=((i*2654435761)>>>0)%100;const t=W.findIndex(w=>h<w);TYP.push(t);cnt[t]++}
+const insts=geos.map((g,t)=>{const m=new THREE.InstancedMesh(g,new THREE.MeshStandardMaterial({metalness:.65,roughness:.25,emissive:0x222222,side:THREE.DoubleSide}),Math.max(cnt[t],1));m.count=cnt[t];tree.add(m);return m});
+function put(i,s){const t=TYP[i];dm.position.copy(P[i]);dm.scale.setScalar(s);dm.rotation.set(0,rot[i],0);dm.updateMatrix();insts[t].setMatrixAt(IX[i],dm.matrix);insts[t].instanceMatrix.needsUpdate=true}
+for(let i=0;i<N;i++){
+  const u=(i+.5)/N, y=6.5-6.0*Math.sqrt(u), th=i*2.39996, r=rad(y)+.07, t=TYP[i];
+  P.push(new THREE.Vector3(Math.cos(th)*r,y,Math.sin(th)*r)); TH.push(th);
+  IX[i]=fill[t]++; G[t][IX[i]]=i; rot[i]=(t==1||t==4)?Math.PI/2-th:th*3;
+  put(i,SZ[t]); insts[t].setColorAt(IX[i],cols[(i*5+3)%8]);
+}
+
+// أضواء ساحرة تلمع
+function fairy(color,n){const a=[];for(let i=0;i<n;i++){const y=.4+Math.random()*6,th=Math.random()*6.28,r=rad(y)+.2;a.push(Math.cos(th)*r,y,Math.sin(th)*r)}
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(a,3));
+  const p=new THREE.Points(g,new THREE.PointsMaterial({size:.3,map:GT,color,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));tree.add(p);return p}
+const f1=fairy(0xfff0b0,260), f2=fairy(0xff9ad5,200);
+
+// أرض وهدايا
+const ground=new THREE.Mesh(new THREE.CircleGeometry(7,48),new THREE.MeshStandardMaterial({color:0xeaf2ff,roughness:1})); ground.rotation.x=-Math.PI/2; ground.position.y=-.85; scene.add(ground);
+[[2.6,.5,1.8,.8,0xe74c3c],[-2.8,.4,2.2,.7,0x3498db],[1.1,.35,3.3,.6,0xf1c40f]].forEach(g=>{
+  const b=new THREE.Mesh(new THREE.BoxGeometry(g[3],g[3],g[3]),new THREE.MeshStandardMaterial({color:g[4],roughness:.5}));b.position.set(g[0],-.85+g[3]/2,g[2]);b.rotation.y=g[0];scene.add(b);
+  const rb=new THREE.Mesh(new THREE.BoxGeometry(g[3]*1.02,g[3]*1.02,g[3]*.15),new THREE.MeshStandardMaterial({color:0xffffff}));rb.position.copy(b.position);rb.rotation.y=g[0];scene.add(rb)});
+
+// ثلج
+const sa=new Float32Array(500*3); for(let i=0;i<500;i++){sa[i*3]=(Math.random()-.5)*16;sa[i*3+1]=Math.random()*10-1;sa[i*3+2]=(Math.random()-.5)*16}
+const sgm=new THREE.BufferGeometry(); sgm.setAttribute("position",new THREE.BufferAttribute(sa,3));
+scene.add(new THREE.Points(sgm,new THREE.PointsMaterial({size:.12,map:GT,color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
+
+// حلقة التحديد
+const hl = new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:0xffd75e,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false})); hl.visible=false; tree.add(hl);
+
+let sel=-1, follow=false, idle=0, drag=false, moved=0, lx=0, t0=0;
+function clearSel(){if(sel>=0){const t=TYP[sel];put(sel,SZ[t]);insts[t].setColorAt(IX[sel],cols[(sel*5+3)%8]);insts[t].instanceColor.needsUpdate=true}sel=-1;follow=false;hl.visible=false;tag.style.display="none"}
+function show(i){
+  clearSel(); sel=i; {const t=TYP[i];put(i,SZ[t]*3.4);insts[t].setColorAt(IX[i],new THREE.Color(0xffd75e));insts[t].instanceColor.needsUpdate=true}
+  hl.position.copy(P[i]); hl.visible=true; follow=true;
+  tag.textContent="@"+names[i]; tag.style.display="block";
+  msg.textContent="🎉 لقيتك! علّقناك زينة على الشجرة"; rs.style.display="inline-block";
+  tp.set(0,P[i].y+.5,rad(P[i].y)+3.6); tl.set(0,P[i].y,rad(P[i].y));
+}
+function reset(){clearSel();msg.textContent="";rs.style.display="none";tp.copy(home);tl.copy(homeLook)}
+rs.onclick=()=>{q.value="";reset()};
+q.addEventListener("input",()=>{
+  const v=q.value.trim().replace(/^@/,"").toLowerCase(); if(!v){reset();return}
+  let i=names.findIndex(n=>n.toLowerCase()===v); if(i<0) i=names.findIndex(n=>n.toLowerCase().includes(v));
+  if(i>=0) show(i); else {clearSel();msg.textContent="ما لقيت هذا اليوزر 🤔";rs.style.display="none";tp.copy(home);tl.copy(homeLook)}
+});
+
+// سحب وضغط
+const cv=renderer.domElement, ray=new THREE.Raycaster();
+cv.addEventListener("pointerdown",e=>{drag=true;moved=0;lx=e.clientX;cv.setPointerCapture(e.pointerId);follow=false;idle=0});
+cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);tree.rotation.y+=dx*.01;idle=0});
+cv.addEventListener("pointerup",e=>{drag=false;if(moved>6)return;
+  const r=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-((e.clientY-r.top)/r.height)*2+1},camera);
+  const h=ray.intersectObjects(insts); if(h.length){const i=G[insts.indexOf(h[0].object)][h[0].instanceId];q.value=names[i];show(i)}});
+
+const v3=new THREE.Vector3(); let T=0;
+function loop(){
+  requestAnimationFrame(loop); T+=.016;
+  if(follow){let d=(TH[sel]-Math.PI/2-tree.rotation.y+Math.PI)%(2*Math.PI);if(d<0)d+=2*Math.PI;tree.rotation.y+=(d-Math.PI)*.08}
+  else if(sel<0){idle++;if(!drag&&idle>40)tree.rotation.y+=.004}
+  camera.position.lerp(tp,.07); look.lerp(tl,.07); camera.lookAt(look);
+  star.rotation.y=T*1.5; sg.material.opacity=.7+.3*Math.sin(T*3);
+  f1.material.opacity=.5+.5*Math.sin(T*3); f2.material.opacity=.5+.5*Math.sin(T*3+Math.PI);
+  insts.forEach(m=>m.material.emissiveIntensity=.6+.4*Math.sin(T*2));
+  if(hl.visible){const s=1+.5*(.5+.5*Math.sin(T*6));hl.scale.set(s,s,1)}
+  const p=sgm.attributes.position; for(let i=0;i<500;i++){let y=p.getY(i)-.02-(i%5)*.004;if(y<-.8)y=9;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(T+i)*.003)} p.needsUpdate=true;
+  if(sel>=0){v3.copy(P[sel]);tree.localToWorld(v3);v3.project(camera);
+    tag.style.left=(v3.x*.5+.5)*wrap.clientWidth+"px";tag.style.top=(-v3.y*.5+.5)*wrap.clientHeight+"px"}
+  renderer.render(scene,camera);
+}
+addEventListener("resize",resize); resize(); loop();
+}catch(e){msg.textContent="المتصفح ما يدعم العرض ثلاثي الأبعاد 😕"}
+</script>
+</body>
+</html>
